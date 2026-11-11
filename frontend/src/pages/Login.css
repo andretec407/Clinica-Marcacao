@@ -1,1 +1,198 @@
-.login-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start;padding:32px 0 24px}.login-layout .panel,.demo-access{background:#fff;border:1px solid #dce8e5;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(15,118,110,.06)}.demo-access{display:flex;flex-direction:column;gap:12px}.demo-access h2{margin:10px 0 0}.demo-access p{margin:0;color:#66807b;line-height:1.5}.demo-account{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #dce8e5;background:#f7fbfa;border-radius:12px;padding:14px 16px;text-align:left}.demo-account span{display:flex;flex-direction:column;gap:3px}.demo-account small{color:#66807b}.demo-access details{margin-top:8px;border-top:1px solid #dce8e5;padding-top:10px}.demo-access ul{margin:8px 0 0;padding-left:20px;color:#476660;line-height:1.7}.login-register{margin-top:10px;color:#476660}.login-register a{text-decoration:none;color:#0f766e;font-weight:700}@media (max-width:800px){.login-layout{grid-template-columns:1fr}}
+/* =====================================================
+   1. LAYOUT PRINCIPAL DA TELA DE LOGIN
+   ===================================================== */
+
+.login-layout {
+    display: grid;
+
+    /* Divide a tela em duas colunas:
+     1.1 partes para o login
+     0.9 partes para o acesso demonstrativo */
+    grid-template-columns: 1.1fr 0.9fr;
+
+    /* Espaçamento entre as duas colunas */
+    gap: 22px;
+
+    /* Alinha os elementos pelo início */
+    align-items: start;
+
+    /* Espaçamento externo superior e inferior */
+    padding: 32px 0 24px;
+}
+
+/* =====================================================
+   2. PAINEL DO LOGIN E ACESSO DEMONSTRATIVO
+   ===================================================== */
+
+/* Aplica o mesmo visual aos dois cartões */
+.login-layout .panel,
+.demo-access {
+    background: #fff;
+
+    /* Borda fina */
+    border: 1px solid #dce8e5;
+
+    /* Cantos arredondados */
+    border-radius: 18px;
+
+    /* Espaçamento interno */
+    padding: 24px;
+
+    /* Sombra suave ao redor dos cartões */
+    box-shadow: 0 10px 30px rgba(15, 118, 110, 0.06);
+
+    margin-left: 100px;
+    margin-right: 200px;
+    width: 100%;
+}
+
+/* =====================================================
+   3. CARTÃO DE ACESSO DEMONSTRATIVO
+   ===================================================== */
+
+.demo-access {
+    display: flex;
+
+    /* Organiza os elementos verticalmente */
+    flex-direction: column;
+
+    /* Espaçamento entre os elementos */
+    gap: 12px;
+}
+
+/* =====================================================
+   4. TÍTULO DO ACESSO DEMONSTRATIVO
+   ===================================================== */
+
+.demo-access h2 {
+    /* Margem superior de 10px e inferior de 0 */
+    margin: 10px 0 0;
+}
+
+/* =====================================================
+   5. TEXTO EXPLICATIVO
+   ===================================================== */
+
+.demo-access p {
+    /* Remove as margens padrão do parágrafo */
+    margin: 0;
+
+    /* Cor secundária do texto */
+    color: #66807b;
+
+    /* Altura das linhas para facilitar a leitura */
+    line-height: 1.5;
+}
+
+/* =====================================================
+   6. BOTÕES DAS CONTAS DEMONSTRATIVAS
+   ===================================================== */
+
+.demo-account {
+    /* Ocupa toda a largura disponível */
+    width: 100%;
+
+    display: flex;
+
+    /* Alinha os elementos verticalmente */
+    align-items: center;
+
+    /* Distribui o conteúdo nas extremidades */
+    justify-content: space-between;
+
+    /* Espaçamento entre os elementos internos */
+    gap: 12px;
+
+    /* Aparência do botão */
+    border: 1px solid #dce8e5;
+    background: #f7fbfa;
+    border-radius: 12px;
+
+    /* Espaçamento interno */
+    padding: 14px 16px;
+
+    /* Alinha o texto à esquerda */
+    text-align: left;
+}
+
+/* =====================================================
+   7. INFORMAÇÕES DENTRO DAS CONTAS DEMONSTRATIVAS
+   ===================================================== */
+
+/* Organiza as informações em coluna */
+.demo-account span {
+    display: flex;
+    flex-direction: column;
+
+    /* Espaçamento entre as informações */
+    gap: 3px;
+}
+
+/* Texto secundário das contas */
+.demo-account small {
+    color: #66807b;
+}
+
+/* =====================================================
+   8. ÁREA DE INFORMAÇÕES ADICIONAIS
+   ===================================================== */
+
+/* Elemento details permite expandir e recolher informações */
+.demo-access details {
+    margin-top: 8px;
+
+    /* Linha de separação superior */
+    border-top: 1px solid #dce8e5;
+
+    /* Espaçamento interno superior */
+    padding-top: 10px;
+}
+
+/* Lista de informações adicionais */
+.demo-access ul {
+    margin: 8px 0 0;
+
+    /* Espaçamento à esquerda dos marcadores */
+    padding-left: 20px;
+
+    /* Cor do texto */
+    color: #476660;
+
+    /* Espaçamento entre as linhas */
+    line-height: 1.7;
+}
+
+/* =====================================================
+   9. LINK PARA CADASTRO DE PACIENTES
+   ===================================================== */
+
+.login-register {
+    margin-top: 10px;
+
+    /* Cor do texto */
+    color: #476660;
+}
+
+/* Aparência do link de cadastro */
+.login-register a {
+    /* Remove o sublinhado */
+    text-decoration: none;
+
+    /* Utiliza a cor principal do Nassau */
+    color: #0f766e;
+
+    /* Deixa o texto em negrito */
+    font-weight: 700;
+}
+
+/* =====================================================
+   10. RESPONSIVIDADE - TABLETS E CELULARES
+   ===================================================== */
+
+/* Quando a tela tiver até 800px de largura */
+@media (max-width: 800px) {
+    .login-layout {
+        /* Coloca os dois cartões um abaixo do outro */
+        grid-template-columns: 1fr;
+    }
+}

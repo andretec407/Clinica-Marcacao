@@ -1,1 +1,916 @@
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#16302d;background:#f4f8f7;font-synthesis:none;--ink:#16302d;--muted:#66807b;--line:#dce8e5;--brand:#0f766e;--brand2:#115e59;--danger:#b42318;--success:#027a48}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f7fbfa,#f1f6f5);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex;flex-direction:column}.app main{flex:1}.container{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.topbar-inner{width:min(1200px,calc(100% - 32px));margin:auto;min-height:70px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);font-size:20px}.nav{display:flex;gap:18px;flex:1}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.nav a.active{color:var(--brand);font-weight:700}.user-area{display:flex;align-items:center;gap:10px;font-size:13px}.user-area button{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.page{padding:46px 0 64px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:stretch;padding:50px;border-radius:26px;background:linear-gradient(135deg,#e9f6f2,#d8eee9);border:1px solid #cce3de}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:12px 0 20px;letter-spacing:-3px;max-width:720px}.hero p{font-size:18px;line-height:1.6;color:#476660;max-width:670px}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;color:var(--brand)}.hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 35px #0b4b4212}.hero-card strong{font-size:34px;margin:12px 0}.hero-card small,.muted{color:var(--muted)}.actions{display:flex;gap:10px;margin-top:26px}.btn{border:0;border-radius:10px;padding:12px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-weight:750}.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand2)}.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}.btn.small{padding:8px 12px;background:var(--brand);color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.cards article,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.cards b{color:var(--brand)}.cards h3{margin:10px 0}.cards p{color:var(--muted);line-height:1.5}.section-head{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-head h1{font-size:40px;letter-spacing:-1.5px;margin:8px 0}.section-head p{color:var(--muted)}.section-head select{border:1px solid var(--line);padding:5px 8px;border-radius:7px}.narrow{max-width:540px;padding:70px 16px}.form{display:flex;flex-direction:column;gap:14px}.form h1{margin:0}.form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700}.form input,.form select{padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;outline:none}.alert{padding:12px 14px;border-radius:10px;background:#eef7f5;border:1px solid #cfe6e1}.alert.error{color:var(--danger);background:#fff1f0;border-color:#f1c3be}.alert.success{color:var(--success);background:#ecfdf3;border-color:#b7ebce}.ticket-options{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.ticket-options button{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--ink)}.ticket-options button:hover{border-color:var(--brand);transform:translateY(-2px)}.ticket-options b{font-size:44px;color:var(--brand)}.ticket-options span{font-weight:800;font-size:18px}.ticket-options small{color:var(--muted)}.ticket{background:#fff;border:1px solid var(--line);border-radius:24px;padding:45px;text-align:center;max-width:500px;margin:30px auto;display:flex;flex-direction:column;align-items:center;gap:10px}.ticket strong{font-size:72px;letter-spacing:2px;color:var(--brand)}.ticket p{margin:0;font-size:18px}.display-card{margin-top:20px;background:#123f3a;color:#fff;border-radius:24px;padding:48px;text-align:center}.display-card span{opacity:.75}.display-card strong{display:block;font-size:96px;line-height:1;margin:16px}.display-card p{margin:0;font-size:20px}.live{font-size:12px;color:var(--success);font-weight:700}.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12b76a;margin-right:5px}.panel-list{margin-top:20px}.history-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.history-row strong{font-size:20px}.operator-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.current{display:flex;flex-direction:column;gap:14px;padding-top:15px}.current>span{font-size:52px;font-weight:900;color:var(--brand)}.current .actions{margin:0}.queue-list>div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.stats b{display:block;font-size:30px}.stats span{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:9px}.tabs button.active{background:var(--brand);color:#fff}.panel{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}.status{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#edf2f1}.status.atendida{background:#ecfdf3;color:#027a48}.status.nao_compareceu{background:#fff1f0;color:#b42318}.status.em_atendimento,.status.chamada,.status.chamada_novamente{background:#fff7e6;color:#a15c00}.status.aguardando,.status.emitida{background:#eaf4ff;color:#175cd3}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:800px){.topbar-inner{flex-wrap:wrap;padding:12px 0}.nav{order:3;overflow:auto;width:100%;padding-bottom:4px}.hero,.cards,.ticket-options,.operator-grid,.stats{grid-template-columns:1fr}.hero{padding:30px}.hero h1{font-size:44px}.section-head{align-items:flex-start;flex-direction:column}.display-card strong{font-size:65px}.user-area{margin-left:auto}.page{padding-top:28px}}
+
+/* =====================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS DO SISTEMA
+   ===================================================== */
+
+:root {
+  /* Fonte principal utilizada em todo o sistema */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Cores padrão */
+  color: #16302d;
+  background: #f4f8f7;
+
+  /* Evita alterações automáticas na aparência das fontes */
+  font-synthesis: none;
+
+  /* Variáveis de cores: facilitam a manutenção do CSS */
+  --ink: #16302d;       /* Cor principal dos textos */
+  --muted: #66807b;     /* Cor dos textos secundários */
+  --line: #dce8e5;      /* Cor das bordas */
+  --brand: #0f766e;     /* Cor principal da identidade visual */
+  --brand2: #115e59;    /* Variação escura do verde */
+  --danger: #b42318;    /* Cor de erro */
+  --success: #027a48;   /* Cor de sucesso */
+}
+
+
+/* =====================================================
+   2. RESET E CONFIGURAÇÕES BÁSICAS
+   ===================================================== */
+
+/* Aplica o cálculo de largura e altura a todos os elementos */
+* {
+  box-sizing: border-box;
+}
+
+/* Configura o corpo da página */
+body {
+  margin: 0;
+
+  /* Gradiente vertical do fundo */
+  background: linear-gradient(
+    180deg,
+    #f7fbfa,
+    #f1f6f5
+  );
+
+  /* Utiliza a cor de texto definida em :root */
+  color: var(--ink);
+}
+
+/* Padroniza a fonte dos campos e botões */
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* Mostra o cursor de clique nos botões */
+button {
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   3. ESTRUTURA PRINCIPAL DA APLICAÇÃO
+   ===================================================== */
+
+/* Container principal do sistema */
+.app {
+  min-height: 100vh; /* Ocupa pelo menos toda a altura da tela */
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Faz o conteúdo principal ocupar o espaço disponível */
+.app main {
+  flex: 1;
+}
+
+/* Centraliza o conteúdo e limita sua largura */
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: auto;
+}
+
+
+/* =====================================================
+   4. CABEÇALHO E MENU DE NAVEGAÇÃO
+   ===================================================== */
+
+/* Barra superior do sistema */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+
+  /* Mantém o cabeçalho visível ao rolar a página */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Organiza os elementos internos do cabeçalho */
+.topbar-inner {
+  width: min(1200px, calc(100% - 32px));
+  margin: auto;
+
+  min-height: 70px;
+
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Nome ou logotipo do sistema */
+.brand {
+  display: flex;
+  align-items: center;
+
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+/* Área dos links de navegação */
+.nav {
+  display: flex;
+  gap: 18px;
+  flex: 1;
+}
+
+/* Links do menu */
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Destaca a página atualmente selecionada */
+.nav a.active {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Área de identificação do usuário */
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Botões da área do usuário */
+.user-area button {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+
+/* =====================================================
+   5. ESPAÇAMENTO DAS PÁGINAS
+   ===================================================== */
+
+/* Espaçamento padrão do conteúdo das páginas */
+.page {
+  padding: 46px 0 64px;
+}
+
+
+/* =====================================================
+   6. SEÇÃO PRINCIPAL DA HOME (HERO)
+   ===================================================== */
+
+/* Área de destaque da página inicial */
+.hero {
+  display: grid;
+
+  /* Divide a área em duas colunas */
+  grid-template-columns: 1.4fr 0.6fr;
+
+  gap: 28px;
+  align-items: stretch;
+
+  padding: 50px;
+  border-radius: 26px;
+
+  /* Fundo em gradiente verde */
+  background: linear-gradient(
+    135deg,
+    #e9f6f2,
+    #d8eee9
+  );
+
+  border: 1px solid #cce3de;
+}
+
+/* Título principal da Home */
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+
+  /* Altura entre as linhas do título */
+  line-height: 0.98;
+
+  margin: 12px 0 20px;
+
+  /* Aproxima as letras */
+  letter-spacing: -3px;
+
+  max-width: 720px;
+}
+
+/* Texto descritivo da Home */
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #476660;
+  max-width: 670px;
+}
+
+/* Pequeno texto de destaque acima do título */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+
+/* =====================================================
+   7. CARD DE DESTAQUE DA HOME
+   ===================================================== */
+
+/* Cartão lateral da seção principal */
+.hero-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+
+  /* Organiza o conteúdo verticalmente */
+  display: flex;
+  flex-direction: column;
+
+  /* Centraliza o conteúdo na vertical */
+  justify-content: center;
+
+  /* Sombra suave */
+  box-shadow: 0 12px 35px #0b4b4212;
+}
+
+/* Texto de destaque dentro do card */
+.hero-card strong {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+/* Texto secundário e elementos com classe muted */
+.hero-card small,
+.muted {
+  color: var(--muted);
+}
+
+
+/* =====================================================
+   8. BOTÕES E AÇÕES
+   ===================================================== */
+
+/* Agrupa botões horizontalmente */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* Estilo padrão dos botões */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+
+  text-decoration: none;
+
+  /* Alinha o conteúdo dentro do botão */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 750;
+}
+
+/* Botão principal */
+.btn.primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Efeito ao passar o mouse no botão principal */
+.btn.primary:hover {
+  background: var(--brand2);
+}
+
+/* Botão secundário */
+.btn.ghost {
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid var(--line);
+}
+
+/* Botão em tamanho reduzido */
+.btn.small {
+  padding: 8px 12px;
+  background: var(--brand);
+  color: #fff;
+}
+
+
+/* =====================================================
+   9. CARDS DE SERVIÇOS DA HOME
+   ===================================================== */
+
+/* Grade que organiza os cartões */
+.cards {
+  display: grid;
+
+  /* Três colunas com larguras iguais */
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 16px;
+  margin-top: 18px;
+}
+
+/* Estilo compartilhado entre cards e painéis */
+.cards article,
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+/* Destaques em negrito nos cards */
+.cards b {
+  color: var(--brand);
+}
+
+/* Títulos dos cards */
+.cards h3 {
+  margin: 10px 0;
+}
+
+/* Descrições dos cards */
+.cards p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   10. CABEÇALHO DAS SEÇÕES
+   ===================================================== */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Título da seção */
+.section-head h1 {
+  font-size: 40px;
+  letter-spacing: -1.5px;
+  margin: 8px 0;
+}
+
+/* Texto descritivo da seção */
+.section-head p {
+  color: var(--muted);
+}
+
+/* Campo de seleção dentro do cabeçalho */
+.section-head select {
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  border-radius: 7px;
+}
+
+
+/* =====================================================
+   11. FORMULÁRIOS E PÁGINAS DE LOGIN/CADASTRO
+   ===================================================== */
+
+/* Limita a largura de formulários */
+.narrow {
+  max-width: 540px;
+  padding: 70px 16px;
+}
+
+/* Organiza os campos verticalmente */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Remove margem do título do formulário */
+.form h1 {
+  margin: 0;
+}
+
+/* Organização dos rótulos dos campos */
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Aparência dos campos de texto e seleção */
+.form input,
+.form select {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+
+  /* Remove o contorno padrão do navegador */
+  outline: none;
+}
+
+
+/* =====================================================
+   12. MENSAGENS DE ALERTA
+   ===================================================== */
+
+/* Estilo padrão dos avisos */
+.alert {
+  padding: 12px 14px;
+  border-radius: 10px;
+
+  background: #eef7f5;
+  border: 1px solid #cfe6e1;
+}
+
+/* Mensagem de erro */
+.alert.error {
+  color: var(--danger);
+  background: #fff1f0;
+  border-color: #f1c3be;
+}
+
+/* Mensagem de sucesso */
+.alert.success {
+  color: var(--success);
+  background: #ecfdf3;
+  border-color: #b7ebce;
+}
+
+
+/* =====================================================
+   13. TOTEM - OPÇÕES DE EMISSÃO DE SENHAS
+   ===================================================== */
+
+/* Organiza as opções de senhas em três colunas */
+.ticket-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+/* Botões de escolha do tipo de senha */
+.ticket-options button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  min-height: 230px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--ink);
+}
+
+/* Efeito ao passar o mouse nas opções */
+.ticket-options button:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+/* Siglas das senhas */
+.ticket-options b {
+  font-size: 44px;
+  color: var(--brand);
+}
+
+/* Nome do tipo de atendimento */
+.ticket-options span {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* Descrição da opção */
+.ticket-options small {
+  color: var(--muted);
+}
+
+
+/* =====================================================
+   14. COMPROVANTE DA SENHA EMITIDA
+   ===================================================== */
+
+/* Cartão que apresenta a senha */
+.ticket {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 45px;
+
+  text-align: center;
+  max-width: 500px;
+
+  /* Centraliza o cartão horizontalmente */
+  margin: 30px auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Número da senha */
+.ticket strong {
+  font-size: 72px;
+  letter-spacing: 2px;
+  color: var(--brand);
+}
+
+/* Informações complementares */
+.ticket p {
+  margin: 0;
+  font-size: 18px;
+}
+
+
+/* =====================================================
+   15. PAINEL DE CHAMADA DE SENHAS
+   ===================================================== */
+
+/* Cartão de destaque da senha chamada */
+.display-card {
+  margin-top: 20px;
+
+  background: #123f3a;
+  color: #fff;
+
+  border-radius: 24px;
+  padding: 48px;
+  text-align: center;
+}
+
+/* Texto secundário do painel */
+.display-card span {
+  opacity: 0.75;
+}
+
+/* Número da senha chamada */
+.display-card strong {
+  display: block;
+  font-size: 96px;
+  line-height: 1;
+  margin: 16px;
+}
+
+/* Informações abaixo da senha */
+.display-card p {
+  margin: 0;
+  font-size: 20px;
+}
+
+
+/* =====================================================
+   16. INDICADOR DE SISTEMA AO VIVO
+   ===================================================== */
+
+/* Texto de status online */
+.live {
+  font-size: 12px;
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Pequena bolinha verde indicando atividade */
+.live i {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #12b76a;
+
+  margin-right: 5px;
+}
+
+
+/* =====================================================
+   17. LISTA DE HISTÓRICO
+   ===================================================== */
+
+/* Espaçamento da lista */
+.panel-list {
+  margin-top: 20px;
+}
+
+/* Cada linha do histórico */
+.history-row {
+  display: grid;
+
+  /* Duas colunas flexíveis e uma automática */
+  grid-template-columns: 1fr 1fr auto;
+
+  align-items: center;
+  padding: 16px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+/* Destaque do conteúdo principal */
+.history-row strong {
+  font-size: 20px;
+}
+
+
+/* =====================================================
+   18. ÁREA DE ATENDIMENTO DO OPERADOR
+   ===================================================== */
+
+/* Divide a área do operador em duas colunas */
+.operator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+/* Área da senha atualmente em atendimento */
+.current {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 15px;
+}
+
+/* Número da senha atual */
+.current > span {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--brand);
+}
+
+/* Remove margem superior das ações */
+.current .actions {
+  margin: 0;
+}
+
+/* Lista de senhas da fila */
+.queue-list > div {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* =====================================================
+   19. INDICADORES E ESTATÍSTICAS
+   ===================================================== */
+
+/* Grade com quatro indicadores */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 14px;
+  margin: 20px 0;
+}
+
+/* Cartões individuais das estatísticas */
+.stats div {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* Número principal do indicador */
+.stats b {
+  display: block;
+  font-size: 30px;
+}
+
+/* Descrição do indicador */
+.stats span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   20. ABAS DE NAVEGAÇÃO
+   ===================================================== */
+
+/* Área que agrupa as abas */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+/* Botões das abas */
+.tabs button {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 9px 13px;
+  border-radius: 9px;
+}
+
+/* Aba atualmente selecionada */
+.tabs button.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+
+/* =====================================================
+   21. TABELAS E PAINÉIS
+   ===================================================== */
+
+/* Permite rolagem quando o conteúdo ultrapassa o painel */
+.panel {
+  overflow: auto;
+}
+
+/* Configuração geral das tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Células e cabeçalhos */
+th,
+td {
+  text-align: left;
+  padding: 12px;
+
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+
+  /* Impede quebra automática das informações */
+  white-space: nowrap;
+}
+
+/* Cabeçalho das tabelas */
+th {
+  color: var(--muted);
+  font-size: 11px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+
+/* =====================================================
+   22. ETIQUETAS DE STATUS DOS ATENDIMENTOS
+   ===================================================== */
+
+/* Aparência padrão dos status */
+.status {
+  display: inline-flex;
+  padding: 5px 8px;
+
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+
+  background: #edf2f1;
+}
+
+/* Atendimento concluído */
+.status.atendida {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+/* Paciente não compareceu */
+.status.nao_compareceu {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+/* Atendimento em andamento ou senha chamada */
+.status.em_atendimento,
+.status.chamada,
+.status.chamada_novamente {
+  background: #fff7e6;
+  color: #a15c00;
+}
+
+/* Senha aguardando ou emitida */
+.status.aguardando,
+.status.emitida {
+  background: #eaf4ff;
+  color: #175cd3;
+}
+
+
+/* =====================================================
+   23. RODAPÉ DO SISTEMA
+   ===================================================== */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px;
+
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   24. RESPONSIVIDADE - TABLETS E CELULARES
+   ===================================================== */
+
+/*
+  Esta regra é ativada quando a tela tem
+  largura máxima de 800 pixels.
+*/
+
+@media (max-width: 800px) {
+
+  /* Permite que o cabeçalho ocupe mais de uma linha */
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  /* Coloca o menu abaixo do logotipo */
+  .nav {
+    order: 3;
+
+    /* Permite rolagem horizontal dos links */
+    overflow: auto;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  /*
+    Transforma as grades em uma única coluna:
+    - Hero
+    - Cards
+    - Opções do totem
+    - Área do operador
+    - Estatísticas
+  */
+  .hero,
+  .cards,
+  .ticket-options,
+  .operator-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reduz o espaçamento interno da Home */
+  .hero {
+    padding: 30px;
+  }
+
+  /* Ajusta o tamanho do título principal */
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  /* Alinha o cabeçalho das seções no início */
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Reduz o tamanho da senha no painel */
+  .display-card strong {
+    font-size: 65px;
+  }
+
+  /* Empurra a área do usuário para a direita */
+  .user-area {
+    margin-left: auto;
+  }
+
+  /* Reduz o espaço superior das páginas */
+  .page {
+    padding-top: 28px;
+  }
+}

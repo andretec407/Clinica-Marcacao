@@ -1,34 +1,91 @@
-﻿
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+import { demoLogin, demoRequest } from './demoApi'
+
+// URL-base centralizada: vem do .env (VITE_API_URL) ou usa o padrão local.
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
+
+const TOKEN_KEY = 'nassau_token'
+const USER_KEY = 'nassau_user'
+const DEMO_KEY = 'nassau_use_demo'
+
+export const UNAUTHORIZED_EVENT = 'nassau:unauthorized'
+export const NETWORK_ERROR_MESSAGE =
+  'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.'
+
+export class ApiError extends Error {
+  constructor(message, status = 0) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
+// Modo de demonstração (contingência): usa os dados locais de demoApi.js.
+export function isDemoMode() {
+  return import.meta.env.VITE_USE_DEMO === 'true' || localStorage.getItem(DEMO_KEY) === '1'
+}
+
+export function setDemoMode(active) {
+  // Sessão real e sessão demo não são compatíveis: limpa para entrar de novo.
+  localStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem(USER_KEY)
+  if (active) localStorage.setItem(DEMO_KEY, '1')
+  else localStorage.removeItem(DEMO_KEY)
+}
+
+async function demoCall(path, options, token) {
+  if (path === '/auth/login') {
+    const { email, password } = JSON.parse(options.body)
+    const session = demoLogin(email, password)
+    if (!session) throw new ApiError('Conta de demonstração não encontrada.', 401)
+    return session
+  }
+  if (path === '/auth/register') {
+    throw new ApiError('O cadastro de pacientes não está disponível no modo de demonstração.')
+  }
+  return demoRequest(path, options, token)
+}
 
 async function request(path, options = {}) {
-  const token = localStorage.getItem('nassau_token')
-  const headers = { ...(options.headers || {}) }
+  const token = localStorage.getItem(TOKEN_KEY)
 
+  if (isDemoMode()) return demoCall(path, options, token)
+
+  const headers = { ...(options.headers || {}) }
   if (!(options.body instanceof FormData) && options.body) {
     headers['Content-Type'] = 'application/json'
   }
+  if (token) headers.Authorization = `Bearer ${token}`
 
-  if (token) {
-    headers.Authorization = `Bearer ${token}`
+  let response
+  try {
+    response = await fetch(`${API_URL}${path}`, { ...options, headers })
+  } catch {
+    throw new ApiError(NETWORK_ERROR_MESSAGE)
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers
-  })
-
   const contentType = response.headers.get('content-type') || ''
-  const data = contentType.includes('application/json')
-    ? await response.json()
-    : response.ok
-      ? await response.blob()
-      : {}
+  let data = {}
+  if (contentType.includes('application/json')) {
+    data = await response.json().catch(() => ({}))
+  } else if (response.ok) {
+    data = await response.blob()
+  }
+
+  // 401 com sessão ativa: token vencido ou inválido. Limpa a sessão e avisa o app.
+  if (response.status === 401 && token && path !== '/auth/login') {
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(USER_KEY)
+    window.dispatchEvent(new Event(UNAUTHORIZED_EVENT))
+    throw new ApiError('Sua sessão expirou. Entre novamente.', 401)
+  }
+
+  // 403: logado, mas sem permissão para esta operação.
+  if (response.status === 403) {
+    throw new ApiError('Você não tem permissão para realizar esta operação.', 403)
+  }
 
   if (!response.ok) {
-    throw new Error(
-      data.message || 'Não foi possível concluir a operação.'
-    )
+    throw new ApiError(data.message || 'Não foi possível concluir a operação.', response.status)
   }
 
   return data

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
+import { ErrorAlert } from "../components/ErrorAlert";
+import { Loading } from "../components/Loading";
 
 export function Painel() {
     const [data, setData] = useState({
@@ -8,6 +10,7 @@ export function Painel() {
         history: [],
     });
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
 
     async function load() {
         try {
@@ -23,8 +26,10 @@ export function Painel() {
         } catch (error) {
             console.error("Erro ao carregar a fila:", error);
             setError(
-                "Painel indisponível. Verifique a conexão com o servidor.",
+                error.message || "Painel indisponível. Verifique a conexão com o servidor.",
             );
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -49,7 +54,8 @@ export function Painel() {
                 </span>
             </div>
 
-            {error && <div className="alert error">{error}</div>}
+            {loading && <Loading />}
+            <ErrorAlert message={error} onRetry={load} />
 
             <section className="display-card">
                 <span>Última chamada</span>

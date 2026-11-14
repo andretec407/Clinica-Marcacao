@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from '../services/api'
+import { ErrorAlert } from '../components/ErrorAlert'
 
 const typeLabel = {
   SP: 'Prioritária',
@@ -10,15 +11,21 @@ const typeLabel = {
 export function Totem() {
   const [ticket, setTicket] = useState(null)
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [lastType, setLastType] = useState(null)
 
   async function emit(type) {
     setError('')
+    setLastType(type)
+    setBusy(true)
 
     try {
       const data = await api.emitTicket(type)
       setTicket(data.ticket)
     } catch (problem) {
       setError(problem.message)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -32,7 +39,8 @@ export function Totem() {
         </div>
       </div>
 
-      {error && <div className="alert error">{error}</div>}
+      {busy && <p className="muted" role="status">Emitindo senha…</p>}
+      <ErrorAlert message={error} onRetry={lastType ? () => emit(lastType) : undefined} />
 
       {ticket ? (
         <div className="ticket">
@@ -46,19 +54,19 @@ export function Totem() {
         </div>
       ) : (
         <div className="ticket-options">
-          <button onClick={() => emit('SP')}>
+          <button disabled={busy} onClick={() => emit('SP')}>
             <b>SP</b>
             <span>Senha Prioritária</span>
             <small>Atendimento prioritário</small>
           </button>
 
-          <button onClick={() => emit('SE')}>
+          <button disabled={busy} onClick={() => emit('SE')}>
             <b>SE</b>
             <span>Retirada de Exames</span>
             <small>Atendimento operacional especial</small>
           </button>
 
-          <button onClick={() => emit('SG')}>
+          <button disabled={busy} onClick={() => emit('SG')}>
             <b>SG</b>
             <span>Senha Geral</span>
             <small>Atendimento geral</small>

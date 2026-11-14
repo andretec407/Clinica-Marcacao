@@ -914,3 +914,7 @@ footer {
     padding-top: 28px;
   }
 }
+
+/* Ações dentro de alertas (tentar novamente / modo demonstração) */
+.alert p { margin: 0; }
+.alert-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }

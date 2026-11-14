@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { api } from '../services/api'
 import { StatusBadge } from '../components/StatusBadge'
+import { ErrorAlert } from '../components/ErrorAlert'
+import { Loading } from '../components/Loading'
 
 export function Atendimento() {
   const [queue, setQueue] = useState({ waiting: [], current: null, history: [] })
   const [counter, setCounter] = useState(1)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
 
   async function load() {
     try {
@@ -14,6 +17,8 @@ export function Atendimento() {
       setError('')
     } catch (problem) {
       setError(problem.message)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -74,7 +79,8 @@ export function Atendimento() {
       </div>
 
       {message && <div className="alert success">{message}</div>}
-      {error && <div className="alert error">{error}</div>}
+      {loading && <Loading />}
+      <ErrorAlert message={error} onRetry={load} />
 
       <div className="operator-grid">
         <section className="panel">

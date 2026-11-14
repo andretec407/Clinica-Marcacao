@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api } from '../services/api'
 import { StatusBadge } from '../components/StatusBadge'
+import { ErrorAlert } from '../components/ErrorAlert'
+import { Loading } from '../components/Loading'
 
 export function Relatorios() {
   const [summary, setSummary] = useState(null)
@@ -9,27 +11,32 @@ export function Relatorios() {
   const [tab, setTab] = useState('clinica')
   const [period, setPeriod] = useState('day')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+
+    try {
+      const [clinic, ticketRows, auditRows] = await Promise.all([
+        api.clinicReport(period),
+        api.tickets(''),
+        api.audit(),
+      ])
+
+      setSummary(clinic)
+      setTickets(ticketRows.tickets)
+      setAudit(auditRows.audit)
+      setError('')
+    } catch (problem) {
+      setError(problem.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [period])
 
   useEffect(() => {
-    async function load() {
-      try {
-        const [clinic, ticketRows, auditRows] = await Promise.all([
-          api.clinicReport(period),
-          api.tickets(''),
-          api.audit(),
-        ])
-
-        setSummary(clinic)
-        setTickets(ticketRows.tickets)
-        setAudit(auditRows.audit)
-        setError('')
-      } catch (problem) {
-        setError(problem.message)
-      }
-    }
-
     load()
-  }, [period])
+  }, [load])
 
   return (
     <div className="container page">
@@ -49,7 +56,8 @@ export function Relatorios() {
         </label>
       </div>
 
-      {error && <div className="alert error">{error}</div>}
+      {loading && <Loading />}
+      <ErrorAlert message={error} onRetry={load} />
 
       <div className="tabs">
         <button className={tab === 'clinica' ? 'active' : ''} onClick={() => setTab('clinica')}>

@@ -1,6 +1,8 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { NOTICE_KEY } from "../context/AuthContext";
+import { ErrorAlert } from "../components/ErrorAlert";
 import "./Login.css";
 
 const roleLabels = {
@@ -15,15 +17,20 @@ export function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
+    // Aviso de sessão expirada (definido quando a API responde 401).
+    const [notice] = useState(() => sessionStorage.getItem(NOTICE_KEY) || "");
+
+    useEffect(() => {
+        sessionStorage.removeItem(NOTICE_KEY);
+    }, []);
 
     async function enter(userEmail, userPassword) {
         setError("");
         setBusy(true);
 
         try {
-            await login(userEmail, userPassword);
-            const role = JSON.parse(localStorage.getItem("nassau_user"))?.role;
-            navigate(role === "PACIENTE" ? "/paciente" : "/fluxo");
+            const user = await login(userEmail, userPassword);
+            navigate(user.role === "PACIENTE" ? "/paciente" : "/atendimento");
         } catch (problem) {
             setError(problem.message);
         } finally {
@@ -44,7 +51,8 @@ export function Login() {
                     <h1>Entrar na sua conta</h1>
                     <p>Paciente ou atendente.</p>
 
-                    {error && <div className="alert error">{error}</div>}
+                    {notice && !error && <div className="alert">{notice}</div>}
+                    <ErrorAlert message={error} />
 
                     <label>
                         E-mail

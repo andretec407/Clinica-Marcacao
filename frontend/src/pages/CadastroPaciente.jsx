@@ -1,9 +1,11 @@
 ﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../services/api'
+import { useAuth } from '../context/AuthContext'
+import { ErrorAlert } from '../components/ErrorAlert'
 
 export function CadastroPaciente() {
   const navigate = useNavigate()
+  const { registerPatient } = useAuth()
   const [form, setForm] = useState({ fullName: '', cpf: '', birthDate: '', email: '', phone: '', password: '', paymentType: 'PARTICULAR' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -16,9 +18,9 @@ export function CadastroPaciente() {
     setBusy(true)
 
     try {
-      const data = await api.registerPatient(form)
-      localStorage.setItem('nassau_token', data.token)
-      localStorage.setItem('nassau_user', JSON.stringify(data.user))
+      // registerPatient grava a sessão no AuthContext (antes só ia para o localStorage
+      // e a rota protegida redirecionava de volta para o login).
+      await registerPatient(form)
       navigate('/paciente')
     } catch (problem) {
       setError(problem.message)
@@ -36,7 +38,7 @@ export function CadastroPaciente() {
         </div>
       </div>
 
-      {error && <div className="alert error">{error}</div>}
+      <ErrorAlert message={error} />
 
       <form className="panel form" onSubmit={submit}>
         <label>Nome completo<input value={form.fullName} onChange={e => change('fullName', e.target.value)} required /></label>

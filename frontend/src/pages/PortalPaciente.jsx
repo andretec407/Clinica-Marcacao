@@ -1,5 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { api } from "../services/api";
+import { ErrorAlert } from "../components/ErrorAlert";
+import { Loading } from "../components/Loading";
 
 const examOptions = [
     "Hemograma",
@@ -16,6 +18,7 @@ export function PortalPaciente() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const [busy, setBusy] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [selectedExams, setSelectedExams] = useState([]);
     const [form, setForm] = useState({
         desiredDate: new Date().toISOString().slice(0, 10),
@@ -34,6 +37,8 @@ export function PortalPaciente() {
             setError("");
         } catch (problem) {
             setError(problem.message);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -61,16 +66,9 @@ export function PortalPaciente() {
         setSuccess("");
 
         try {
-            const user = JSON.parse(
-                localStorage.getItem("nassau_user") || "{}",
-            );
+            // Nome, CPF e demais dados pessoais vêm do cadastro (o servidor
+            // identifica o paciente pelo token), então não são reenviados.
             const values = {
-                fullName: user.name || "Paciente Demo",
-                cpf: user.cpf || "12345678909",
-                birthDate: user.birthDate || "1995-01-01",
-                email: user.email || "paciente@demo.local",
-                phone: user.phone || "(11) 99999-0000",
-                paymentType: user.paymentType || "PARTICULAR",
                 exams: selectedExams,
                 desiredDate: form.desiredDate,
                 desiredTime: form.desiredTime,
@@ -102,7 +100,8 @@ export function PortalPaciente() {
                 </div>
             </div>
 
-            {error && <div className="alert error">{error}</div>}
+            {loading && <Loading />}
+            <ErrorAlert message={error} onRetry={load} />
             {success && <div className="alert success">{success}</div>}
 
             <div className="panel" style={{ marginBottom: "18px" }}>

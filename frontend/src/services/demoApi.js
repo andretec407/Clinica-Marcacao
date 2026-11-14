@@ -131,8 +131,8 @@ export async function demoRequest(path, options, token) {
     if (!exams?.length) throw new Error('Informe ao menos um exame.')
     const appointment = {
       id: crypto.randomUUID(), ticket_number: `A${state.nextTicket++}`, patient_id: userId, patient_user_id: userId,
-      full_name: data.fullName, cpf: String(data.cpf).replace(/\D/g, ''), birth_date: data.birthDate,
-      email: data.email, phone: data.phone, payment_type: data.paymentType, exams,
+      full_name: data.fullName || 'Paciente Demo', cpf: String(data.cpf || '52998224725').replace(/\D/g, ''), birth_date: data.birthDate || '1995-01-01',
+      email: data.email || 'paciente@demo.local', phone: data.phone || '(81) 99999-0000', payment_type: data.paymentType || 'PARTICULAR', exams,
       desired_date: data.desiredDate, desired_time: data.desiredTime, notes: data.notes || '', staff_note: null,
       document_path: data.medicalOrder?.name || null, status: 'SOLICITADO', attendant_id: null,
       created_at: now(), updated_at: now(), history: []

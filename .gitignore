@@ -11,3 +11,7 @@ npm-debug.log*
 .idea/
 coverage/
 *.local
+
+# Spring Boot (backend-spring)
+backend-spring/target/
+backend-spring/uploads/

@@ -18,7 +18,7 @@ O sistema atende três públicos:
 |---|---|---|---|
 | Polona Faustino dos Santos | 11033915 | Scrum Master | _(preencher)_ |
 | André Carlos Ferreira de Lima | 01775590 | Documentador | _(preencher)_ |
-| João Victor Rodrigues | 01849475 | Desenvolvedor-1 | _(preencher)_ |
+| João Vitor Rodrigues | 01849475 | Desenvolvedor-1 | _(preencher)_ |
 | Niraldo Barbosa | 01797309 | Desenvolvedor-2 | _(preencher)_ |
 | Tiago Barros da Silva | 01597841 | Testador | _(preencher)_ |
 
@@ -84,16 +84,7 @@ Copy-Item .env.example .env
 mvn spring-boot:run
 ```
 
-Na primeira execução o Spring cria o banco e as tabelas (`src/main/resources/schema.sql`). Com `SEED_DEMO_USERS=true` ele também cria as contas de demonstração abaixo. O `.env.example` traz só placeholders; **nunca versione o `.env`**. Detalhes em [`backend-spring/README.md`](backend-spring/README.md).
-
-Contas de demonstração (modo demonstração do front e `SEED_DEMO_USERS=true`):
-
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Atendente | `atendente@demo.local` | `Atendente123!` |
-| Paciente | `paciente@demo.local` | `Paciente123!` |
-
-Use só em desenvolvimento e troque no ambiente real.
+Na primeira execução o Spring cria o banco e as tabelas (`src/main/resources/schema.sql`). Com `SEED_DEMO_USERS=true` ele também cria as contas de demonstração. As contas ficam apenas em `backend-spring/.env.example` e `frontend/src/services/demoApi.js`, somente para desenvolvimento. O `.env.example` traz só placeholders; **nunca versione o `.env`**. Detalhes em [`backend-spring/README.md`](backend-spring/README.md).
 
 ## Dados e persistência
 

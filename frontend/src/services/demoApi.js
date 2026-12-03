@@ -1,3 +1,4 @@
+// Credenciais fictícias, apenas para demonstração e desenvolvimento.
 const STORAGE_KEY = 'nassau_demo_state'
 const PATIENT_ID = 'demo-patient'
 const STAFF_ID = 'demo-staff'

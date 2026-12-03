@@ -1,5 +1,6 @@
 package br.com.nassautickets.auth;
 
+// Credenciais fictícias, apenas para demonstração e desenvolvimento.
 import java.time.LocalDate;
 import java.util.UUID;
 import org.springframework.boot.CommandLineRunner;

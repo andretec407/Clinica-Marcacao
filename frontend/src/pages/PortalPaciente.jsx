@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { api } from "../services/api";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { Loading } from "../components/Loading";
@@ -20,6 +20,8 @@ export function PortalPaciente() {
     const [busy, setBusy] = useState(false);
     const [loading, setLoading] = useState(true);
     const [selectedExams, setSelectedExams] = useState([]);
+    const [arquivo, setArquivo] = useState(null);
+    const arquivoInputRef = useRef(null);
     const [form, setForm] = useState({
         desiredDate: new Date().toISOString().slice(0, 10),
         desiredTime: "09:00",
@@ -60,6 +62,22 @@ export function PortalPaciente() {
             setError("Selecione pelo menos um exame para solicitar.");
             return;
         }
+        if (arquivo) {
+            const tamanhoMaximo = 5 * 1024 * 1024;
+            const tiposPermitidos = ["application/pdf", "image/png", "image/jpeg"];
+            const extensaoPermitida = /\.(pdf|png|jpg|jpeg)$/i.test(arquivo.name);
+            if (arquivo.size > tamanhoMaximo) {
+                setError("O pedido médico deve ter no máximo 5 MB.");
+                return;
+            }
+            if (
+                !extensaoPermitida ||
+                (arquivo.type && !tiposPermitidos.includes(arquivo.type))
+            ) {
+                setError("O pedido médico deve ser PDF, PNG ou JPG.");
+                return;
+            }
+        }
 
         setBusy(true);
         setError("");
@@ -75,9 +93,16 @@ export function PortalPaciente() {
                 notes: form.notes,
             };
 
-            const result = await api.createAppointment({ values });
+            const result = await api.createAppointment({
+                values,
+                medicalOrder: arquivo,
+            });
             setSuccess(result.message || "Solicitação criada com sucesso.");
             setSelectedExams([]);
+            setArquivo(null);
+            if (arquivoInputRef.current) {
+                arquivoInputRef.current.value = "";
+            }
             setForm({
                 desiredDate: new Date().toISOString().slice(0, 10),
                 desiredTime: "09:00",
@@ -188,6 +213,18 @@ export function PortalPaciente() {
                                 }))
                             }
                             placeholder="Se necessário, descreva alguma observação"
+                        />
+                    </label>
+
+                    <label>
+                        Pedido médico (opcional)
+                        <input
+                            ref={arquivoInputRef}
+                            type="file"
+                            accept=".pdf,.png,.jpg,.jpeg"
+                            onChange={(event) =>
+                                setArquivo(event.target.files?.[0] || null)
+                            }
                         />
                     </label>
 
